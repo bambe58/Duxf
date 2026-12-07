@@ -252,7 +252,7 @@ svg text{font-family:inherit}
 .wtype{display:flex;gap:8px;justify-content:center;margin:10px 0 6px}.wtype button{display:flex;align-items:center;gap:8px;border:2px solid var(--ln);background:var(--card);border-radius:14px;padding:9px 14px;font-weight:700;font-size:14px;color:var(--ink)}
 .wtype .cb{width:20px;height:20px;border-radius:6px;border:2px solid var(--mu);display:grid;place-items:center;font-size:13px;line-height:1;color:transparent}
 .wtype button.on{border-color:var(--ink)}.wtype button.on .cb{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.wkp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:330px;margin:8px auto 0}.wkp button{border:0;background:var(--card);border-radius:14px;padding:13px 0;font-size:20px;font-weight:700;box-shadow:var(--sh);color:var(--ink)}
+.wkp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:330px;margin:8px auto 0}.wkp button.op{background:var(--ln);color:var(--ink);font-size:22px}.wkp button{border:0;background:var(--card);border-radius:14px;padding:13px 0;font-size:20px;font-weight:700;box-shadow:var(--sh);color:var(--ink)}
 .wback{display:flex;align-items:center;gap:6px;margin:8px auto 0;border:0;background:none;color:var(--mu);font-weight:700;font-size:14px;padding:8px 14px}
 .wsum{background:var(--card);border-radius:22px;padding:6px 16px;margin-top:10px;box-shadow:var(--sh)}
 .wsum .wr{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px 0;border:0;border-top:1px solid var(--ln);background:none;text-align:left;color:var(--ink);font-size:15px}
@@ -1096,7 +1096,7 @@ function wDraw() {
     body = `<div class="wst" style="width:${z}px;height:${z * .88}px">${wBubs(who, z, cx, cy, R, d)}${wCenter(z, cx, cy, cd, `<b style="font-size:${fs}px">${esc(wAmtTxt())} €</b><span class="mu">${wHasOp() ? "= " + esc(wAmtOut()) + " €" : WL[W.kind]}</span>`)}</div>
     <div class="wtype"><button class="${W.kind === "s" ? "on" : ""}" data-act="wtype" data-v="s"><span class="cb">✓</span>Spesa</button><button class="${W.kind === "v" ? "on" : ""}" data-act="wtype" data-v="v"><span class="cb">✓</span>Versamento</button><button class="${W.kind === "t" ? "on" : ""}" data-act="wtype" data-v="t"><span class="cb">✓</span>Trasferimento</button></div>
     <div class="mu" id="whint" style="text-align:center;font-size:12px;margin-bottom:2px">${WH_[W.kind]}</div>
-    <div class="wkp">${"123+456−789×,0⌫÷".split("").map(k => `<button data-act="wkey" data-k="${k}">${k}</button>`).join("")}</div>
+    <div class="wkp">${"123+456−789×,0⌫÷".split("").map(k => `<button data-act="wkey" data-k="${k}" ${W_OPS.includes(k) ? 'class="op"' : ""}>${k}</button>`).join("")}</div>
     ${W.ret ? `<button class="wback" data-act="wgo" data-s="sum">← torna al riepilogo</button>` : ""}`;
   } else if (W.step === "to") {
     const z = Math.min(vw, 330), cx = z / 2, cy = z * .45, d = z * .3, R = z * .24, cd = z * .3, WH = SK === "blu" ? { F: "#ffffff", M: "#ffd54a" } : HEX;
